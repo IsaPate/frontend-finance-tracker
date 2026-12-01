@@ -15,6 +15,7 @@ export class AxiosService {
         return config;
       }
       config.headers.Authorization = `Bearer ${token}`;
+      return config;
     });
 
     this.axios.interceptors.response.use(
