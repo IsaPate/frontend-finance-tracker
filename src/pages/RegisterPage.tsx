@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuthStore } from "@/stores/authStore";
+import { isAxiosError } from "axios";
 import { Wallet } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
@@ -22,7 +23,16 @@ export default function RegisterPage() {
       navigate("/login");
     } catch (error) {
       console.error(err);
-      setErr(error);
+      if (isAxiosError(error)) {
+        setErr(
+          error.response?.data?.message ??
+            "Could not reach the server. Try again."
+        );
+      } else if (error instanceof Error) {
+        setErr(error.message);
+      } else {
+        setErr("Unknown error.");
+      }
     }
   };
 

@@ -5,6 +5,7 @@ import { Wallet } from "lucide-react";
 import { Link, useNavigate } from "react-router";
 import { useState } from "react";
 import { useAuthStore } from "@/stores/authStore";
+import { isAxiosError } from "axios";
 
 export function LoginPage() {
   const [email, setEmail] = useState("");
@@ -26,7 +27,16 @@ export function LoginPage() {
       }
     } catch (error) {
       console.error(err);
-      setErr(error);
+      if (isAxiosError(error)) {
+        setErr(
+          error.response?.data?.message ??
+            "Could not reach the server. Try again."
+        );
+      } else if (error instanceof Error) {
+        setErr(error.message);
+      } else {
+        setErr("Unknown error.");
+      }
     }
   };
   return (
